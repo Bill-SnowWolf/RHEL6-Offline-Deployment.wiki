@@ -1,33 +1,3 @@
-## Install Git (Not Finished)
-
-http://pkgs.repoforge.org/git/git-1.7.12.4-1.el6.rfx.x86_64.rpm
-
-
-
-#### Install Git Dependencies
-
-``` bash
-# perl-libs 4:5.10.1-141.el6
-$ wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/perl-libs-5.10.1-141.el6.x86_64.rpm
-$ wget
-ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/perl-libs-5.10.1-141.el6.i686.rpm
-
-# perl(Git)
-$ wget ftp://rpmfind.net/linux/centos/6.7/os/x86_64/Packages/perl-5.10.1-141.el6.x86_64.rpm
-
-
-
-# Download git rpm package
-$ wget http://pkgs.repoforge.org/git/git-1.7.10.4-1.el6.rfx.x86_64.rpm
-
-# Download dependencies: 
-# perl-Git, perl(Git)
-$ wget ftp://rpmfind.net/linux/dag/redhat/el6/en/i386/extras/RPMS/perl-Git-1.7.12.4-1.el6.rfx.i686.rpm
-
-```
-
-
-
 # Development Tools
 
 ## Install autoconf
@@ -192,10 +162,7 @@ $ ./install --auto-dotfiles
 ```
 
 
-
-## Install Ruby 2.2.2 from source
-
-### Download Ruby, ruby gems and yaml
+## Download Ruby, ruby gems and yaml
 
 
 
@@ -381,9 +348,20 @@ $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/l
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
 ```
 
+#### Install zlib
+``` bash
+## Update & Install dependencies
+# Update zlib
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
+$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
+
+# Install zlib-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
+```
 
 
-## Install Ruby 2.2.2 from rvm
+
+## Install Ruby 2.2.2
 
 ``` bash
 # clean
@@ -398,46 +376,6 @@ $ rvm install 2.2.2 --rubygems 2.4.6
 
 
 
-
-
-
-## Install Ruby 2.2.3 from source
-
-``` bash
-# Install Ruby 2.2.3:
-
-Install Ruby from Source:
-
-​``` bash
-## Update & Install dependencies
-# Update zlib
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
-$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
-
-# Install zlib-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
-
-## Install Ruby from source
-$ wget https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.3.tar.gz
-$ tar -xf ruby-2.2.3.tar.gz
-$ cd ruby-2.2.3.tar.gz
-$ ./configure
-$ make
-$ sudo make install
-```
-
-
-
-### Install Ruby development libraries
-
-``` bash
-# ruby rpm?
-$ wget ftp://195.220.108.108/linux/fedora/linux/updates/22/x86_64/r/ruby-2.2.3-44.fc22.x86_64.rpm
-
-# ruby-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ruby-devel-1.8.7.374-4.el6_6.x86_64.rpm
-$ wget ftp://195.220.108.108/linux/fedora/linux/updates/22/x86_64/r/ruby-devel-2.2.3-44.fc22.x86_64.rpm
-```
 
 
 
@@ -571,93 +509,6 @@ $ bundle install --local
 
 
 
-
-
-
-
-## Get Source
-
-``` 
-git clone https://github.com/Bill-SnowWolf/mm-test.git
-```
-
-
-
-
-
-Install Pg:
-
-``` bash
-$ yum install postgresql-libs
-$ yum install postgresql-devel # Needed
-```
-
-
-
-
-
-Install Rmagick:
-
-``` bash
-$ sudo yum install libjpeg-devel libpng-devel glib2-devel fontconfig-devel zlib-devel libwmf-devel freetype-devel libtiff-devel
-$ wget ftp://ftp.imagemagick.org/pub/ImageMagick/ImageMagick-6.3.2-9.tar.gz
-$ tar zxzvf ImageMagick-6.3.2-9.tar.gz # cd ImageMagick-6.3.2-9
-$ ./configure
-$ make
-$ sudo make install
-
-$ yum install ImageMagick-devel
-
-$ sudo gem install rmagick
-```
-
-install development tools
-
-
-
-
-
-Required for `yum install ImageMagick-devel`
-
-``` 
-ImageMagick-devel
-ImageMagick
-OpenEXR-libs
-bzip2-devel
-ghostscript-devel
-jlmbase
-jasper-devel
-lcms-devel
-libICE-devel
-libSM-devel
-libXt-devel
-
-```
-
-
-
-Required for `Ruby 2.2.2` from `rvm`
-
-``` 
-patch
-libyaml-devel
-glibc-headers
-autoconf
-gcc-c++
-glibc-devel
-patch
-readline-devel
-zlib-devel
-libffi-devel
-openssl-devel
-automake
-libtool
-bison
-sqlite-devel
-
-```
-
-`https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.3.tar.gz`
 
 
 
