@@ -15,7 +15,16 @@ $ wget ftp://rpmfind.net/linux/sourceforge/s/sr/sroycoderhelrpm/SRPMS/autoconf-2
 $ rpm -ihv autoconf-2.68-4.el6.sroycode.src.rpm
 ```
 
-## 安装 GCC
+## 安装 automake
+
+``` bash
+# automake
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/automake-1.11.1-4.el6.noarch.rpm
+$ rpm -ihv automake-1.11.1-4.el6.noarch.rpm
+```
+
+
+## 安装 gcc
 
 Reference: https://gcc.gnu.org/install/index.html
 
@@ -49,11 +58,11 @@ $ rpm -ihv cpp-4.4.7-16.el6.x86_64.rpm
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/kernel-headers-2.6.32-573.7.1.el6.x86_64.rpm
 $ rpm -ihv kernel-headers-2.6.32-573.7.1.el6.x86_64.rpm
 
-# Upgrade glibc-common
+# 升级 glibc-common
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-common-2.12-1.166.el6_7.3.x86_64.rpm
 $ rpm -U -ihv glibc-common-2.12-1.166.el6_7.3.x86_64.rpm
 
-# Upgrade glibc
+# 升级 glibc
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-2.12-1.166.el6_7.3.x86_64.rpm
 $ rpm -ihv glibc-2.12-1.166.el6_7.3.x86_64.rpm
 
@@ -106,8 +115,6 @@ $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/l
 $ rpm -ihv libstdc++-devel-4.4.7-16.el6.x86_64.rpm
 ```
 
-* 09/26加入 *
-
 #### gcc-c++
 
 ``` bash
@@ -132,21 +139,20 @@ $ rpm -ihv nodejs-0.10.40-1nodesource.el6.x86_64.rpm
 ## 安装 RVM
 
 ``` bash
-# Download rvm tar ball
+# 下载rvm tar安装包
 $ curl -kSL https://github.com/rvm/rvm/tarball/stable -o rvm-stable.tar.gz
 
-# Unpack
+# 解压
 $ mkdir rvm
 $ cd rvm
 $ tar --strip-components=1 -xzf ../rvm-stable.tar.gz
 
-# Install
+# 安装
 $ ./install --auto-dotfiles
 ```
 
 
 ## 安装 Ruby, ruby gems and yaml
-
 
 
 ### 安装Ruby需要的库
@@ -164,7 +170,7 @@ $ rvm requirements
 #### openssl-devel
 
 ``` bash
-## krb5 dependencies
+## krb5 需要的包
 # keyutils-libs
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/keyutils-libs-1.4-5.el6.x86_64.rpm
 $ rpm -U -ihv keyutils-libs-1.4-5.el6.x86_64.rpm
@@ -173,7 +179,7 @@ $ rpm -U -ihv keyutils-libs-1.4-5.el6.x86_64.rpm
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/keyutils-libs-devel-1.4-5.el6.x86_64.rpm
 $ rpm -ihv keyutils-libs-devel-1.4-5.el6.x86_64.rpm
 
-# Update krb5-workstation & krb5-libs
+# 更新 krb5-workstation & krb5-libs
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-workstation-1.10.3-42.el6.x86_64.rpm
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-libs-1.10.3-42.el6.x86_64.rpm
 $ rpm -U -ihv krb5-workstation-1.10.3-42.el6.x86_64.rpm krb5-libs-1.10.3-42.el6.x86_64.rpm
@@ -370,35 +376,9 @@ $ rvm use 2.2.2 --default
 
 
 
-
-
-
-
-
-
 ## 安装 bundler
 
-*Do this in another machine*
-*如果无法使用git，我们会提供预编译好的gem包*
-
-Download the source:
-
-``` bash
-$ git clone https://github.com/bundler/bundler.git
-```
-
-Compile the gem:
-
-``` bash
-# Inside repo
-$ rake build
-$ cd pkg
-# Your gem file will be there
-```
-
-*在RHEL上操作*
-
-从本地生成bundler
+*bundler-*.gem会事先提供*
 
 ``` bash
 $ gem install bundler --local path/to/bundler-*.gem	
@@ -430,14 +410,17 @@ $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packa
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-server-8.4.20-3.el6_6.x86_64.rpm
 ```
 
-### 配置 PostgreSQL
+### 本地配置 PostgreSQL
 
 ``` bash
-# Initialize database
+# 初始化数据库
 $ service postgresql initdb
 
-# Start postgresql
+# 启动postgresql
 $ service postgresql start
+
+# 让postgresql在系统启动的时候启动
+$ chkconfig postgresql on
 
 # 以Postgres用户登录数据库（或者其他管理PostgreSQL的用户）
 $ sudo su -  postgres
@@ -454,6 +437,19 @@ postgres=# ALTER ROLE huanyu CREATEDB;
 # 创建默认数据库
 postgres=# CREATE DATABASE huanyu_production_database WITH OWNER huanyu;
 > CREATE DATABASE
+
+# 设置本地访问权限
+# 修改pg_hba.conf. 在RHEL6中，文件位置在:
+# /var/lib/pgsql/data/pg_hba.conf
+$ vi /var/lib/pgsql/data/pg_hba.conf
+
+# 在文件尾端加入以下代码
+host all all 127.0.0.1/32 trust
+
+# 保存文件
+# 重新启动postgresql
+$ service postgresql restart
+
 ```
 
 
@@ -461,7 +457,7 @@ postgres=# CREATE DATABASE huanyu_production_database WITH OWNER huanyu;
 
 ``` bash
 # 拷贝源代码到指定地点
-# 比如： ~/www/huanyu
+# 比如： /var/www/huanyu
 ```
 
 
@@ -473,22 +469,139 @@ $ bundle install --local
 ```
 
 
+# 设置Unicorn服务器
+
+``` bash
+# 拷贝unicorn设置文件
+$ cd /var/www/huanyu/config
+$ cp unicorn.default.rb unicorn.rb
+```
 
 
-* 备注：目前并没有包括让psql自动启动的脚本，每次启动可能需要手动通过`service postgresql start`。脚本尽快补上 *
+
+根据以下内容修改unicorn.rb:
+
+``` bash
+# 源代码根文件目录
+working_directory "/var/www/huanyu"
+
+# Unicorn 进程 PID 文件路径
+pid "/var/www/huanyu/pids/unicorn.pid"
+
+# 日志路径
+stderr_path "/var/www/huanyu/log/unicorn.log"
+stdout_path "/var/www/huanyu/log/unicorn.log"
+
+# Unicorn socket路径
+listen "/tmp/unicorn.huanyu.sock"
+
+# Unicorn workers 数量(一般每一核CPU可以对应一个worker)
+worker_processes 2
+
+# 服务器超时时间（秒）
+timeout 30
+```
+
+修改完成之后，保存并退出
+
+
+# 安装网络服务器 - Nginx
+
+## 安装Nginx
+
+``` bash
+$ wget http://nginx.org/packages/rhel/6/x86_64/RPMS/nginx-1.8.0-1.el6.ngx.x86_64.rpm
+$ rpm -ihv nginx-1.8.0-1.el6.ngx.x86_64.rpm
+
+# 设置Nginx自动启动
+$ chkconfig nginx 
+```
 
 
 
-## References
+## 配置Nginx
 
-- http://www.cyberciti.biz/faq/centos-rhel-7-redhat-linux-install-gcc-compiler-development-tools/
-  
-- http://unix.stackexchange.com/questions/89305/how-to-install-gcc-without-internet-connection
-  
-- http://stackoverflow.com/questions/9427553/how-to-download-a-file-from-server-using-ssh
-  
-- https://wiki.postgresql.org/wiki/PostgreSQL_on_RedHat_Linux
-  
-  ​
-  
-  ​
+Nginx会生成默认设置文件：`default.conf`, 在`/etc/nginx/conf.d`.
+打开并修改该文件
+
+``` bash
+# default.conf
+
+# Upstream for Unicorn's socket
+upstream hy-app {
+  # 连接服务器和Socket
+  server unix:/tmp/unicorn.huanyu.sock;
+}
+
+# 服务器设置
+server {
+  # Serve localhost:80
+  listen 80;
+  server_name localhost;
+
+  # 程序根目录
+  root /var/www/huanyu/public;
+
+  # 默认载入文件
+  try_files $uri/index.html $uri @hy-app;
+
+  # 连接Upstream和服务器
+  location @hy-app {
+      proxy_set_header X-Forwarded-For $proxy_add_x_forwarded_for;
+      proxy_set_header Host $http_host;
+      proxy_redirect off;
+      proxy_pass http://hy-app;
+  }
+
+  # 其他默认设置
+  error_page 500 502 503 504 /500.html;
+  client_max_body_size 4G;
+  keepalive_timeout 10;
+}
+```
+结束之后，重启Nginx:
+
+``` bash
+$ sudo service nginx restart
+```
+
+
+
+## 配置iptables
+
+``` bash
+# 修改 /etc/sysconfig/iptables 文件
+# 加入以下两条规则作为最先的两条规则
+-A INPUT -m state --state NEW -p tcp --dport 80 -j ACCEPT
+-A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
+
+# 保存退出之后，重启iptables
+$ service iptables start
+
+# 修改 /etc/sysconfig/ip6tables 文件
+# 加入以下两条规则作为最先的两条规则
+-A INPUT -m state --state NEW -p tcp --dport 80 -j ACCEPT
+-A INPUT -m state --state NEW -p tcp --dport 443 -j ACCEPT
+
+# 保存退出之后，重启ip6tables
+$ service ip6tables start
+```
+
+# 启动程序
+
+``` bash
+# 进入程序根目录
+$ cd /var/www/huanyu
+
+# 配置数据库
+$ RAILS_ENV=production bundle exec rake db:migrate
+$ RAILS_ENV=production bundle exec rake db:seed
+
+# 预编译资源
+$ RAILS_ENV=production bundle exec rake assets:precompile
+
+# 启动Unicorn主进程
+$ RAILS_ENV=production bundle exec unicorn -D -c config/unicorn.rb
+```
+
+到此，应用已经发布完成，可以使用了。
