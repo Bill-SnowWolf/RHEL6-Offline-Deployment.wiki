@@ -11,8 +11,8 @@ $ wget ftp://rpmfind.net/linux/sourceforge/f/fu/fuduntu-el/el6/current/UNSTABLE/
 $ rpm -ihv m4-1.4.14-1.el6.src.rpm
 
 # autoconf
-$ wget ftp://rpmfind.net/linux/sourceforge/s/sr/sroycoderhelrpm/SRPMS/autoconf-2.68-4.el6.sroycode.src.rpm
-$ rpm -ihv autoconf-2.68-4.el6.sroycode.src.rpm
+$ wget http://mirror.csclub.uwaterloo.ca/centos/6.7/os/x86_64/Packages/autoconf-2.63-5.1.el6.noarch.rpm
+$ rpm -ihv autoconf-2.63-5.1.el6.noarch.rpm
 ```
 
 ## 安装 automake
