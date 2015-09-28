@@ -460,6 +460,26 @@ $ service postgresql restart
 # 比如： /var/www/huanyu
 ```
 
+### 设置数据库
+数据库设置在源代码`config/database.yml`中
+```
+$ cd /var/www/huanyu/config
+$ cp database.default.yml database.yml
+```
+
+打开`database.yml`并编辑
+```
+# database.yml
+
+production:
+  adapter:  postgresql
+  database: huanyu_production_database
+  username: huanyu
+  password: password
+  port:     5432
+  host:     localhost
+```
+
 
 
 ## Bundle Install
