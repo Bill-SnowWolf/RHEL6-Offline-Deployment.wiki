@@ -222,6 +222,10 @@ $ rpm -ihv libselinux-devel-2.0.94-5.8.el6.x86_64.rpm
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-devel-1.10.3-42.el6.x86_64.rpm
 $ rpm -ihv krb5-devel-1.10.3-42.el6.x86_64.rpm
 
+# Update openssl
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-1.0.1e-42.el6.x86_64.rpm
+$ rpm -U -ihv openssl-1.0.1e-42.el6.x86_64.rpm
+
 # openssl-devel
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-devel-1.0.1e-42.el6.x86_64.rpm
 $ rpm -ihv openssl-devel-1.0.1e-42.el6.x86_64.rpm
