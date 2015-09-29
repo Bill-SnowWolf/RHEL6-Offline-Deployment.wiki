@@ -58,13 +58,10 @@ $ rpm -ihv cpp-4.4.7-16.el6.x86_64.rpm
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/kernel-headers-2.6.32-573.7.1.el6.x86_64.rpm
 $ rpm -ihv kernel-headers-2.6.32-573.7.1.el6.x86_64.rpm
 
-# 升级 glibc-common
+# 升级 glibc-common, glibc
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-common-2.12-1.166.el6_7.3.x86_64.rpm
-$ rpm -U -ihv glibc-common-2.12-1.166.el6_7.3.x86_64.rpm
-
-# 升级 glibc
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-2.12-1.166.el6_7.3.x86_64.rpm
-$ rpm -ihv glibc-2.12-1.166.el6_7.3.x86_64.rpm
+$ rpm -U -ihv glibc-common-2.12-1.166.el6_7.3.x86_64.rpm glibc-2.12-1.166.el6_7.3.x86_64.rpm
 
 # glibc-headers
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-headers-2.12-1.166.el6_7.3.x86_64.rpm
@@ -165,7 +162,17 @@ $ rvm autolibs read-fail
 $ rvm requirements
 ```
 
+#### Install zlib
+``` bash
+## Update & Install dependencies
+# Update zlib
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
+$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
 
+# Install zlib-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
+$ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
+```
 
 #### openssl-devel
 
@@ -214,6 +221,10 @@ $ rpm -ihv libselinux-devel-2.0.94-5.8.el6.x86_64.rpm
 # krb5-devel
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-devel-1.10.3-42.el6.x86_64.rpm
 $ rpm -ihv krb5-devel-1.10.3-42.el6.x86_64.rpm
+
+# Update openssl
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-1.0.1e-42.el6.x86_64.rpm
+$ rpm -U -ihv openssl-1.0.1e-42.el6.x86_64.rpm
 
 # openssl-devel
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-devel-1.0.1e-42.el6.x86_64.rpm
@@ -345,17 +356,7 @@ $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/l
 $ rpm -ihv libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
 ```
 
-#### Install zlib
-``` bash
-## Update & Install dependencies
-# Update zlib
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
-$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
 
-# Install zlib-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
-$ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
-```
 
 
 
@@ -366,6 +367,11 @@ $ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
 # 备注: /usr/local/rvm 是rvm安装路径，每个系统有可能不一样，根据情况自行替换
 $ echo "" > /usr/local/rvm/gemsets/default.gems
 $ echo "" > /usr/local/rvm/gemsets/global.gems
+
+# 拷贝文件到/usr/local/rvm/archives
+$ cp ruby-2.2.2.tar.bz2 /usr/local/rvm/archives/
+$ cp rubygems-2.4.6.tgz /usr/local/rvm/archives/
+$ cp yaml-0.1.6.tar.gz /usr/local/rvm/archives/
 
 # 安装 Ruby 2.2.2
 $ rvm install 2.2.2 --rubygems 2.4.6
