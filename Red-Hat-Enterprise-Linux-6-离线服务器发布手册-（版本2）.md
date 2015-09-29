@@ -58,13 +58,10 @@ $ rpm -ihv cpp-4.4.7-16.el6.x86_64.rpm
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/kernel-headers-2.6.32-573.7.1.el6.x86_64.rpm
 $ rpm -ihv kernel-headers-2.6.32-573.7.1.el6.x86_64.rpm
 
-# 升级 glibc-common
+# 升级 glibc-common, glibc
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-common-2.12-1.166.el6_7.3.x86_64.rpm
-$ rpm -U -ihv glibc-common-2.12-1.166.el6_7.3.x86_64.rpm
-
-# 升级 glibc
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-2.12-1.166.el6_7.3.x86_64.rpm
-$ rpm -ihv glibc-2.12-1.166.el6_7.3.x86_64.rpm
+$ rpm -U -ihv glibc-common-2.12-1.166.el6_7.3.x86_64.rpm glibc-2.12-1.166.el6_7.3.x86_64.rpm
 
 # glibc-headers
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/glibc-headers-2.12-1.166.el6_7.3.x86_64.rpm
