@@ -403,21 +403,21 @@ $ gem install bundler --local path/to/bundler-*.gem
 ### 安装 PostgreSQL
 
 ``` bash
-# Update openssl
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-1.0.1e-42.el6.x86_64.rpm
-$ rpm -U -ihv openssl-1.0.1e-42.el6.x86_64.rpm
-
 # postgresql-libs
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-libs-8.4.20-3.el6_6.x86_64.rpm
+$ rpm -ihv postgresql-libs-8.4.20-3.el6_6.x86_64.rpm
 
 # postgresql
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-8.4.20-3.el6_6.x86_64.rpm
+$ rpm -ihv postgresql-8.4.20-3.el6_6.x86_64.rpm
 
 # postgresql-devel
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-devel-8.4.20-3.el6_6.x86_64.rpm
+$ rpm -ihv postgresql-devel-8.4.20-3.el6_6.x86_64.rpm
 
 # postgresql-server
 $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-server-8.4.20-3.el6_6.x86_64.rpm
+$ rpm -ihv postgresql-server-8.4.20-3.el6_6.x86_64.rpm
 ```
 
 ### 本地配置 PostgreSQL
