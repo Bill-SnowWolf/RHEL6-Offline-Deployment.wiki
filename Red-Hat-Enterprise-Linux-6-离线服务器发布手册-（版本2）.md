@@ -147,6 +147,9 @@ $ tar --strip-components=1 -xzf ../rvm-stable.tar.gz
 
 # 安装
 $ ./install --auto-dotfiles
+
+# 设置启动路径
+$ source /usr/local/rvm/scripts/rvm
 ```
 
 
