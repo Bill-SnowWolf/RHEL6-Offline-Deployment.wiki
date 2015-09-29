@@ -7,6 +7,7 @@
 
 ```
 # m4
+# 注：系统如果已经安装，这步骤就不需要
 $ wget ftp://rpmfind.net/linux/sourceforge/f/fu/fuduntu-el/el6/current/UNSTABLE/SRPMS/m4-1.4.14-1.el6.src.rpm
 $ rpm -ihv m4-1.4.14-1.el6.src.rpm
 
