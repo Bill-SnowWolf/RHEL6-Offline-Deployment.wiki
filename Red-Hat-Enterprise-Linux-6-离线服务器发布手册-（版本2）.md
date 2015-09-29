@@ -368,6 +368,11 @@ $ rpm -ihv libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
 $ echo "" > /usr/local/rvm/gemsets/default.gems
 $ echo "" > /usr/local/rvm/gemsets/global.gems
 
+# 拷贝文件到/usr/local/rvm/archives
+$ cp ruby-2.2.2.tar.bz2 /usr/local/rvm/archives/
+$ cp rubygems-2.4.6.tgz /usr/local/rvm/archives/
+$ cp yaml-0.1.6.tar.gz /usr/local/rvm/archives/
+
 # 安装 Ruby 2.2.2
 $ rvm install 2.2.2 --rubygems 2.4.6
 
