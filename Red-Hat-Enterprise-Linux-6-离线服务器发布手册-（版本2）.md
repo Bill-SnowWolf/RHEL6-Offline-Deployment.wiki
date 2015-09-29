@@ -162,7 +162,17 @@ $ rvm autolibs read-fail
 $ rvm requirements
 ```
 
+#### Install zlib
+``` bash
+## Update & Install dependencies
+# Update zlib
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
+$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
 
+# Install zlib-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
+$ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
+```
 
 #### openssl-devel
 
@@ -342,17 +352,7 @@ $ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/l
 $ rpm -ihv libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
 ```
 
-#### Install zlib
-``` bash
-## Update & Install dependencies
-# Update zlib
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
-$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
 
-# Install zlib-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
-$ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
-```
 
 
 
