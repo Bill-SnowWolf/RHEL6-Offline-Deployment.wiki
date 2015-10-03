@@ -477,12 +477,12 @@ $ cp database.default.yml database.yml
 # database.yml
 
 production:
-  adapter:  postgresql
-  database: huanyu_production_database
+  adapter:  oracle_enhanced
+  database: xe #这个是Oracle Listener名字，并不是实际的数据库名
   username: huanyu
-  password: password
-  port:     5432
-  host:     localhost
+  password: huanyu
+  port:     1521
+  host:     localhost # 如果要连接远程，切换为远程主机地址就好
 ```
 
 
