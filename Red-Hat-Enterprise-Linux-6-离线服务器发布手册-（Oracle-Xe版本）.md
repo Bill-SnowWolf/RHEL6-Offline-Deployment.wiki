@@ -440,7 +440,23 @@ $ rpm -ihv oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
 $ rpm -ihv oracle-instantclient11.2-devel-11.2.0.4.0-1.x86_64.rpm
 ```
 
+### 配置iptables
 
+``` bash
+# 修改 /etc/sysconfig/iptables 文件
+# 加入以下两条规则作为最先的两条规则
+-A INPUT -m state --state NEW -p tcp --dport 1521 -j ACCEPT
+
+# 保存退出之后，重启iptables
+$ service iptables start
+
+# 修改 /etc/sysconfig/ip6tables 文件
+# 加入以下两条规则作为最先的两条规则
+-A INPUT -m state --state NEW -p tcp --dport 1521 -j ACCEPT
+
+# 保存退出之后，重启ip6tables
+$ service ip6tables start
+```
 
 # 导入源代码
 
