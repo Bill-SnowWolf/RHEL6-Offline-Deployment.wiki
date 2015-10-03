@@ -619,7 +619,7 @@ $ service ip6tables start
 $ cd /var/www/huanyu
 
 # 配置数据库
-$ RAILS_ENV=production bundle exec rake db:migrate
+$ RAILS_ENV=production bundle exec rake db:schema:load
 $ RAILS_ENV=production bundle exec rake db:seed
 
 # 预编译资源
