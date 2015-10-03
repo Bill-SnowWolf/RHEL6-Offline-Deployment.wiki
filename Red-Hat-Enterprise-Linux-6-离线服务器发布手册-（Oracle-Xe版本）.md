@@ -398,69 +398,48 @@ $ gem install bundler --local path/to/bundler-*.gem
 
 
 
-## PostgreSQL
+## Oracle
 
-### 安装 PostgreSQL
-
-``` bash
-# postgresql-libs
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-libs-8.4.20-3.el6_6.x86_64.rpm
-$ rpm -ihv postgresql-libs-8.4.20-3.el6_6.x86_64.rpm
-
-# postgresql
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-8.4.20-3.el6_6.x86_64.rpm
-$ rpm -ihv postgresql-8.4.20-3.el6_6.x86_64.rpm
-
-# postgresql-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-devel-8.4.20-3.el6_6.x86_64.rpm
-$ rpm -ihv postgresql-devel-8.4.20-3.el6_6.x86_64.rpm
-
-# postgresql-server
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/postgresql-server-8.4.20-3.el6_6.x86_64.rpm
-$ rpm -ihv postgresql-server-8.4.20-3.el6_6.x86_64.rpm
-```
-
-### 本地配置 PostgreSQL
+### 安装 Oracle
 
 ``` bash
-# 初始化数据库
-$ service postgresql initdb
+# oracle-xe
+$ rpm -ihv oracle-xe-11.2.0-1.0.x86_64.rpm
 
-# 启动postgresql
-$ service postgresql start
-
-# 让postgresql在系统启动的时候启动
-$ chkconfig postgresql on
-
-# 以Postgres用户登录数据库（或者其他管理PostgreSQL的用户）
-$ sudo su -  postgres
-
-# 进入 psql shell
-$ psql
-
-# 创建默认用于名和密码
-postgres=# CREATE USER huanyu WITH PASSWORD ‘password’;
-
-# 为Rails更新用户权限
-postgres=# ALTER ROLE huanyu CREATEDB;
-
-# 创建默认数据库
-postgres=# CREATE DATABASE huanyu_production_database WITH OWNER huanyu;
-> CREATE DATABASE
-
-# 设置本地访问权限
-# 修改pg_hba.conf. 在RHEL6中，文件位置在:
-# /var/lib/pgsql/data/pg_hba.conf
-$ vi /var/lib/pgsql/data/pg_hba.conf
-
-# 在文件尾端加入以下代码
-host all all 127.0.0.1/32 trust
-
-# 保存文件
-# 重新启动postgresql
-$ service postgresql restart
-
+# 根据指示配置Oracle
+$ /etc/init.d/oracle-xe configure
 ```
+
+``` bash
+# Oracle软件端口：8080
+# Oracle Listener端口: 1521
+# 密码：password
+# 设置自动启动: y
+```
+
+``` bash
+# 启动数据库
+$ /etc/init.d/oracle-xe start
+
+# 设置路径
+# 加入以下到.bash_profile文件中
+$ . /u01/app/oracle/product/11.2.0/xe/bin/oracle_env.sh
+$ source ~/.bash_profile
+```
+
+### 创建用户
+``` bash
+$ sqlplus system/password
+$ create user huanyu identified by huanyu;
+$ grant CREATE SESSION, CREATE DATABASE LINK, CREATE TABLE, CREATE SEQUENCE, UNLIMITED TABLESPACE to huanyu;
+```
+
+### 安装开发者包
+``` bash
+$ rpm -ihv oracle-instantclient11.2-basic-11.2.0.4.0-1.x86_64.rpm
+$ rpm -ihv oracle-instantclient11.2-devel-11.2.0.4.0-1.x86_64.rpm
+```
+
 
 
 # 导入源代码
