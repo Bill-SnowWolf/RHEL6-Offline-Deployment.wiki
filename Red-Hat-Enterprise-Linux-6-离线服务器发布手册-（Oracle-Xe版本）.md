@@ -627,6 +627,8 @@ $ RAILS_ENV=production bundle exec rake assets:precompile
 
 # 启动Unicorn主进程
 $ RAILS_ENV=production bundle exec unicorn -D -c config/unicorn.rb
+
+# 注：可能会得到.../pids/unicorn.rb unwritable。这个可能是因为那个文件夹还没有创建
 ```
 
 到此，应用已经发布完成，可以使用了。
