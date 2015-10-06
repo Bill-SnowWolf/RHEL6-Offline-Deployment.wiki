@@ -565,7 +565,7 @@ server {
   server_name localhost;
 
   # 程序根目录
-  root /var/www/huanyu;
+  root /var/www/huanyu/public;
 
   # 默认载入文件
   try_files $uri/index.html $uri @hy-app;
