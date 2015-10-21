@@ -9,7 +9,12 @@ $ crontab -e
 
 在打开的文件内，输入以下内容：
 ``` bash
-30 7 * * * cd /var/www/huanyu/vendor/engines/human_resource_management/lib/tasks && bundle exec rake RAILS_ENV=production evaluation:remind
+30 7 * * * cd /var/www/huanyu && bundle exec rake RAILS_ENV=production evaluation:remind
+```
+
+保存退出后，可以使用如下命令查看：
+``` bash
+$ crontab -u userName -l
 ```
 
 这里`/var/www/huanyu`是源代码路径，需要根据不同的环境自己更改
