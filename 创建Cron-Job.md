@@ -1,0 +1,19 @@
+在1天前发送短信提醒，需要使用Linux的cron job。
+
+rake evaluation:remind
+
+``` bash
+# 确认Linux已经安装cron job（应该是默认安装的）
+$ crontab -e
+```
+
+在打开的文件内，输入以下内容：
+``` bash
+30 7 * * * cd /var/www/huanyu/vendor/engines/human_resource_management/lib/tasks && bundle exec rake RAILS_ENV=production evaluation:remind
+```
+
+这里`/var/www/huanyu`是源代码路径，需要根据不同的环境自己更改
+`30 7`意思是在7:30运行这个代码。这个基于服务器时区，比如服务器是北京时区，那么就是北京时间早晨7:30运行。
+需要更改时间自行修改。
+
+cron job介绍：http://www.cyberciti.biz/faq/how-do-i-add-jobs-to-cron-under-linux-or-unix-oses/
