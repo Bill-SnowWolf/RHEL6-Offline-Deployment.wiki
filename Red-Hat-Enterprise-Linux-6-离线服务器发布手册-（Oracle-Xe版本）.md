@@ -130,6 +130,259 @@ $ rpm -ihv nodejs-0.10.40-1nodesource.el6.x86_64.rpm
 ```
 
 
+
+# 从RVM安装Ruby 2.2.2:
+
+## 安装 RVM
+
+``` bash
+# 下载rvm tar安装包
+$ curl -kSL https://github.com/rvm/rvm/tarball/stable -o rvm-stable.tar.gz
+
+# 解压
+$ mkdir rvm
+$ cd rvm
+$ tar --strip-components=1 -xzf ../rvm-stable.tar.gz
+
+# 安装
+$ ./install --auto-dotfiles
+
+# 设置启动路径
+$ source /usr/local/rvm/scripts/rvm
+```
+
+
+## 安装 Ruby, ruby gems and yaml
+
+
+### 安装Ruby需要的库
+
+``` bash
+# 禁止rvm从在线下载安装包
+$ rvm autolibs read-fail
+
+# 查询需要的库
+$ rvm requirements
+```
+
+#### Install zlib
+``` bash
+## Update & Install dependencies
+# Update zlib
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
+$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
+
+# Install zlib-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
+$ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
+```
+
+#### openssl-devel
+
+``` bash
+## krb5 需要的包
+# keyutils-libs
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/keyutils-libs-1.4-5.el6.x86_64.rpm
+$ rpm -U -ihv keyutils-libs-1.4-5.el6.x86_64.rpm
+
+# keyutils-libs-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/keyutils-libs-devel-1.4-5.el6.x86_64.rpm
+$ rpm -ihv keyutils-libs-devel-1.4-5.el6.x86_64.rpm
+
+# 更新 krb5-workstation & krb5-libs
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-workstation-1.10.3-42.el6.x86_64.rpm
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-libs-1.10.3-42.el6.x86_64.rpm
+$ rpm -U -ihv krb5-workstation-1.10.3-42.el6.x86_64.rpm krb5-libs-1.10.3-42.el6.x86_64.rpm
+
+# libcom_err
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libcom_err-1.41.12-22.el6.x86_64.rpm
+$ rpm -U -ihv libcom_err-1.41.12-22.el6.x86_64.rpm
+
+# libcom_err-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libcom_err-devel-1.41.12-22.el6.x86_64.rpm
+$ rpm -ihv libcom_err-devel-1.41.12-22.el6.x86_64.rpm
+
+
+# libselinux-utils & libselinx
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libselinux-utils-2.0.94-5.8.el6.x86_64.rpm
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libselinux-2.0.94-5.8.el6.x86_64.rpm
+$ rpm -U -ihv libselinux-utils-2.0.94-5.8.el6.x86_64.rpm libselinux-2.0.94-5.8.el6.x86_64.rpm
+
+# libsepol
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libsepol-2.0.41-4.el6.x86_64.rpm
+$ rpm -U -ihv libsepol-2.0.41-4.el6.x86_64.rpm
+
+
+# libsepol-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libsepol-devel-2.0.41-4.el6.x86_64.rpm
+$ rpm -ihv libsepol-devel-2.0.41-4.el6.x86_64.rpm
+
+# libselinux-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libselinux-devel-2.0.94-5.8.el6.x86_64.rpm
+$ rpm -ihv libselinux-devel-2.0.94-5.8.el6.x86_64.rpm
+
+# krb5-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-devel-1.10.3-42.el6.x86_64.rpm
+$ rpm -ihv krb5-devel-1.10.3-42.el6.x86_64.rpm
+
+# Update openssl
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-1.0.1e-42.el6.x86_64.rpm
+$ rpm -U -ihv openssl-1.0.1e-42.el6.x86_64.rpm
+
+# openssl-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-devel-1.0.1e-42.el6.x86_64.rpm
+$ rpm -ihv openssl-devel-1.0.1e-42.el6.x86_64.rpm
+```
+
+#### libyaml-devel
+
+``` bash
+# libyaml
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libyaml-0.1.3-4.el6_6.x86_64.rpm
+$ rpm -ihv libyaml-0.1.3-4.el6_6.x86_64.rpm
+
+# libyaml-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libyaml-devel-0.1.3-4.el6_6.x86_64.rpm
+$ rpm -ihv libyaml-devel-0.1.3-4.el6_6.x86_64.rpm
+```
+
+#### readline-devel
+
+``` bash
+# readline
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/readline-6.0-4.el6.x86_64.rpm
+$ rpm -U -ihv readline-6.0-4.el6.x86_64.rpm
+
+
+# ncurses
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-5.7-4.20090207.el6.x86_64.rpm
+$ rpm -U -ihv ncurses-5.7-4.20090207.el6.x86_64.rpm
+
+# ncurses-base
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-base-5.7-4.20090207.el6.x86_64.rpm
+$ rpm -ihv ncurses-base-5.7-4.20090207.el6.x86_64.rpm
+
+# ncurses-libs
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-libs-5.7-4.20090207.el6.x86_64.rpm
+$ rpm -Uihv ncurses-libs-5.7-4.20090207.el6.x86_64.rpm
+
+# ncurses-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-devel-5.7-4.20090207.el6.x86_64.rpm
+$ rpm -ihv ncurses-devel-5.7-4.20090207.el6.x86_64.rpm
+
+# readline-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/readline-devel-6.0-4.el6.x86_64.rpm
+$ rpm -ihv readline-devel-6.0-4.el6.x86_64.rpm
+```
+
+#### libffi-devel
+
+``` bash
+# libffi
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libffi-3.0.5-3.2.el6.x86_64.rpm
+$ rpm -Uihv libffi-3.0.5-3.2.el6.x86_64.rpm
+
+# libffi-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libffi-devel-3.0.5-3.2.el6.x86_64.rpm
+$ rpm -ihv libffi-devel-3.0.5-3.2.el6.x86_64.rpm
+```
+
+#### libtool 
+
+``` bash
+# libtool
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libtool-2.2.6-15.5.el6.x86_64.rpm
+$ rpm -ihv libtool-2.2.6-15.5.el6.x86_64.rpm
+```
+
+#### bison
+
+``` bash
+# bison
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/bison-2.4.1-5.el6.x86_64.rpm
+$ rpm -ihv bison-2.4.1-5.el6.x86_64.rpm
+```
+
+#### sqlite-devel
+
+``` bash
+# sqlite
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/sqlite-3.6.20-1.el6_7.2.x86_64.rpm
+$ rpm -Uihv sqlite-3.6.20-1.el6_7.2.x86_64.rpm
+
+# sqlite-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/sqlite-devel-3.6.20-1.el6_7.2.x86_64.rpm
+$ rpm -ihv sqlite-devel-3.6.20-1.el6_7.2.x86_64.rpm
+```
+
+#### libxml2-devel
+
+``` bash
+# libxml2-python & libxml2
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxml2-python-2.7.6-20.el6.x86_64.rpm
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxml2-2.7.6-20.el6.x86_64.rpm
+
+# 需要同时安装
+$ rpm -U -ihv libxml2-python-2.7.6-20.el6.x86_64.rpm libxml2-2.7.6-20.el6.x86_64.rpm
+
+# libxml2-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxml2-devel-2.7.6-20.el6.x86_64.rpm
+$ rpm -ihv libxml2-devel-2.7.6-20.el6.x86_64.rpm
+```
+
+#### libxslt-devel
+
+``` bash
+# Update libgcrypt
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgcrypt-1.4.5-11.el6_4.x86_64.rpm
+$ rpm -U -ihv libgcrypt-1.4.5-11.el6_4.x86_64.rpm
+
+# Update libgpg-error
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgpg-error-1.7-4.el6.x86_64.rpm
+$ rpm -U -ihv libgpg-error-1.7-4.el6.x86_64.rpm
+
+# Install libgpg-error-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgpg-error-devel-1.7-4.el6.x86_64.rpm
+$ rpm -ihv libgpg-error-devel-1.7-4.el6.x86_64.rpm
+
+
+# Install libgcrypt-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgcrypt-devel-1.4.5-11.el6_4.x86_64.rpm
+$ rpm -ihv libgcrypt-devel-1.4.5-11.el6_4.x86_64.rpm
+
+# Install libxslt
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxslt-1.1.26-2.el6_3.1.x86_64.rpm
+$ rpm -ihv libxslt-1.1.26-2.el6_3.1.x86_64.rpm
+
+# Install libxslt-devel
+$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
+$ rpm -ihv libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
+```
+
+
+
+
+
+## 安装 Ruby 2.2.2
+
+``` bash
+# 清理
+# 备注: /usr/local/rvm 是rvm安装路径，每个系统有可能不一样，根据情况自行替换
+$ echo "" > /usr/local/rvm/gemsets/default.gems
+$ echo "" > /usr/local/rvm/gemsets/global.gems
+
+# 拷贝文件到/usr/local/rvm/archives
+$ cp ruby-2.2.2.tar.bz2 /usr/local/rvm/archives/
+$ cp rubygems-2.4.6.tgz /usr/local/rvm/archives/
+$ cp yaml-0.1.6.tar.gz /usr/local/rvm/archives/
+
+# 安装 Ruby 2.2.2
+$ rvm install 2.2.2 --rubygems 2.4.6
+
+# 设置Ruby默认版本
+$ rvm use 2.2.2 --default
+```
+
 ## ImageMagick
 
 ### GConf2
@@ -447,261 +700,6 @@ $rpm -ihv libtiff-devel-3.9.4-10.el6_5.x86_64.rpm
 # ImageMagick-devel
 $wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
 $rpm -ihv ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
-```
-
-
-
-
-# 从RVM安装Ruby 2.2.2:
-
-## 安装 RVM
-
-``` bash
-# 下载rvm tar安装包
-$ curl -kSL https://github.com/rvm/rvm/tarball/stable -o rvm-stable.tar.gz
-
-# 解压
-$ mkdir rvm
-$ cd rvm
-$ tar --strip-components=1 -xzf ../rvm-stable.tar.gz
-
-# 安装
-$ ./install --auto-dotfiles
-
-# 设置启动路径
-$ source /usr/local/rvm/scripts/rvm
-```
-
-
-## 安装 Ruby, ruby gems and yaml
-
-
-### 安装Ruby需要的库
-
-``` bash
-# 禁止rvm从在线下载安装包
-$ rvm autolibs read-fail
-
-# 查询需要的库
-$ rvm requirements
-```
-
-#### Install zlib
-``` bash
-## Update & Install dependencies
-# Update zlib
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-1.2.3-29.el6.x86_64.rpm
-$ rpm -U -ihv zlib-1.2.3-29.el6.x86_64.rpm
-
-# Install zlib-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/zlib-devel-1.2.3-29.el6.x86_64.rpm
-$ rpm -ihv zlib-devel-1.2.3-29.el6.x86_64.rpm
-```
-
-#### openssl-devel
-
-``` bash
-## krb5 需要的包
-# keyutils-libs
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/keyutils-libs-1.4-5.el6.x86_64.rpm
-$ rpm -U -ihv keyutils-libs-1.4-5.el6.x86_64.rpm
-
-# keyutils-libs-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/keyutils-libs-devel-1.4-5.el6.x86_64.rpm
-$ rpm -ihv keyutils-libs-devel-1.4-5.el6.x86_64.rpm
-
-# 更新 krb5-workstation & krb5-libs
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-workstation-1.10.3-42.el6.x86_64.rpm
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-libs-1.10.3-42.el6.x86_64.rpm
-$ rpm -U -ihv krb5-workstation-1.10.3-42.el6.x86_64.rpm krb5-libs-1.10.3-42.el6.x86_64.rpm
-
-# libcom_err
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libcom_err-1.41.12-22.el6.x86_64.rpm
-$ rpm -U -ihv libcom_err-1.41.12-22.el6.x86_64.rpm
-
-# libcom_err-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libcom_err-devel-1.41.12-22.el6.x86_64.rpm
-$ rpm -ihv libcom_err-devel-1.41.12-22.el6.x86_64.rpm
-
-
-# libselinux-utils & libselinx
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libselinux-utils-2.0.94-5.8.el6.x86_64.rpm
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libselinux-2.0.94-5.8.el6.x86_64.rpm
-$ rpm -U -ihv libselinux-utils-2.0.94-5.8.el6.x86_64.rpm libselinux-2.0.94-5.8.el6.x86_64.rpm
-
-# libsepol
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libsepol-2.0.41-4.el6.x86_64.rpm
-$ rpm -U -ihv libsepol-2.0.41-4.el6.x86_64.rpm
-
-
-# libsepol-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libsepol-devel-2.0.41-4.el6.x86_64.rpm
-$ rpm -ihv libsepol-devel-2.0.41-4.el6.x86_64.rpm
-
-# libselinux-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libselinux-devel-2.0.94-5.8.el6.x86_64.rpm
-$ rpm -ihv libselinux-devel-2.0.94-5.8.el6.x86_64.rpm
-
-# krb5-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/krb5-devel-1.10.3-42.el6.x86_64.rpm
-$ rpm -ihv krb5-devel-1.10.3-42.el6.x86_64.rpm
-
-# Update openssl
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-1.0.1e-42.el6.x86_64.rpm
-$ rpm -U -ihv openssl-1.0.1e-42.el6.x86_64.rpm
-
-# openssl-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/openssl-devel-1.0.1e-42.el6.x86_64.rpm
-$ rpm -ihv openssl-devel-1.0.1e-42.el6.x86_64.rpm
-```
-
-#### libyaml-devel
-
-``` bash
-# libyaml
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libyaml-0.1.3-4.el6_6.x86_64.rpm
-$ rpm -ihv libyaml-0.1.3-4.el6_6.x86_64.rpm
-
-# libyaml-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libyaml-devel-0.1.3-4.el6_6.x86_64.rpm
-$ rpm -ihv libyaml-devel-0.1.3-4.el6_6.x86_64.rpm
-```
-
-#### readline-devel
-
-``` bash
-# readline
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/readline-6.0-4.el6.x86_64.rpm
-$ rpm -U -ihv readline-6.0-4.el6.x86_64.rpm
-
-
-# ncurses
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-5.7-4.20090207.el6.x86_64.rpm
-$ rpm -U -ihv ncurses-5.7-4.20090207.el6.x86_64.rpm
-
-# ncurses-base
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-base-5.7-4.20090207.el6.x86_64.rpm
-$ rpm -ihv ncurses-base-5.7-4.20090207.el6.x86_64.rpm
-
-# ncurses-libs
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-libs-5.7-4.20090207.el6.x86_64.rpm
-$ rpm -Uihv ncurses-libs-5.7-4.20090207.el6.x86_64.rpm
-
-# ncurses-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/ncurses-devel-5.7-4.20090207.el6.x86_64.rpm
-$ rpm -ihv ncurses-devel-5.7-4.20090207.el6.x86_64.rpm
-
-# readline-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/readline-devel-6.0-4.el6.x86_64.rpm
-$ rpm -ihv readline-devel-6.0-4.el6.x86_64.rpm
-```
-
-#### libffi-devel
-
-``` bash
-# libffi
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libffi-3.0.5-3.2.el6.x86_64.rpm
-$ rpm -Uihv libffi-3.0.5-3.2.el6.x86_64.rpm
-
-# libffi-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libffi-devel-3.0.5-3.2.el6.x86_64.rpm
-$ rpm -ihv libffi-devel-3.0.5-3.2.el6.x86_64.rpm
-```
-
-#### libtool 
-
-``` bash
-# libtool
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libtool-2.2.6-15.5.el6.x86_64.rpm
-$ rpm -ihv libtool-2.2.6-15.5.el6.x86_64.rpm
-```
-
-#### bison
-
-``` bash
-# bison
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/bison-2.4.1-5.el6.x86_64.rpm
-$ rpm -ihv bison-2.4.1-5.el6.x86_64.rpm
-```
-
-#### sqlite-devel
-
-``` bash
-# sqlite
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/sqlite-3.6.20-1.el6_7.2.x86_64.rpm
-$ rpm -Uihv sqlite-3.6.20-1.el6_7.2.x86_64.rpm
-
-# sqlite-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/updates/x86_64/Packages/sqlite-devel-3.6.20-1.el6_7.2.x86_64.rpm
-$ rpm -ihv sqlite-devel-3.6.20-1.el6_7.2.x86_64.rpm
-```
-
-#### libxml2-devel
-
-``` bash
-# libxml2-python & libxml2
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxml2-python-2.7.6-20.el6.x86_64.rpm
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxml2-2.7.6-20.el6.x86_64.rpm
-
-# 需要同时安装
-$ rpm -U -ihv libxml2-python-2.7.6-20.el6.x86_64.rpm libxml2-2.7.6-20.el6.x86_64.rpm
-
-# libxml2-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxml2-devel-2.7.6-20.el6.x86_64.rpm
-$ rpm -ihv libxml2-devel-2.7.6-20.el6.x86_64.rpm
-```
-
-#### libxslt-devel
-
-``` bash
-# Update libgcrypt
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgcrypt-1.4.5-11.el6_4.x86_64.rpm
-$ rpm -U -ihv libgcrypt-1.4.5-11.el6_4.x86_64.rpm
-
-# Update libgpg-error
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgpg-error-1.7-4.el6.x86_64.rpm
-$ rpm -U -ihv libgpg-error-1.7-4.el6.x86_64.rpm
-
-# Install libgpg-error-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgpg-error-devel-1.7-4.el6.x86_64.rpm
-$ rpm -ihv libgpg-error-devel-1.7-4.el6.x86_64.rpm
-
-
-# Install libgcrypt-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libgcrypt-devel-1.4.5-11.el6_4.x86_64.rpm
-$ rpm -ihv libgcrypt-devel-1.4.5-11.el6_4.x86_64.rpm
-
-# Install libxslt
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxslt-1.1.26-2.el6_3.1.x86_64.rpm
-$ rpm -ihv libxslt-1.1.26-2.el6_3.1.x86_64.rpm
-
-# Install libxslt-devel
-$ wget http://centos.bhs.mirrors.ovh.net/ftp.centos.org/6.7/os/x86_64/Packages/libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
-$ rpm -ihv libxslt-devel-1.1.26-2.el6_3.1.x86_64.rpm
-```
-
-
-
-
-
-## 安装 Ruby 2.2.2
-
-``` bash
-# 清理
-# 备注: /usr/local/rvm 是rvm安装路径，每个系统有可能不一样，根据情况自行替换
-$ echo "" > /usr/local/rvm/gemsets/default.gems
-$ echo "" > /usr/local/rvm/gemsets/global.gems
-
-# 拷贝文件到/usr/local/rvm/archives
-$ cp ruby-2.2.2.tar.bz2 /usr/local/rvm/archives/
-$ cp rubygems-2.4.6.tgz /usr/local/rvm/archives/
-$ cp yaml-0.1.6.tar.gz /usr/local/rvm/archives/
-
-# 安装 Ruby 2.2.2
-$ rvm install 2.2.2 --rubygems 2.4.6
-
-# 设置Ruby默认版本
-$ rvm use 2.2.2 --default
 ```
 
 
