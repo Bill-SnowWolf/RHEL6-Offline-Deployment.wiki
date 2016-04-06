@@ -300,7 +300,157 @@ $rpm -ihv lcms-1.19-1.el6.x86_64.rpm
 $ wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ImageMagick-6.7.2.7-2.el6.x86_64.rpm
 ```
 
----------------------
+
+
+
+## ImageMagick-devel
+
+### bzip2-devel
+
+``` bash
+# bzip2
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/bzip2-1.0.5-7.el6_0.x86_64.rpm
+$rpm -Uhv bzip2-1.0.5-7.el6_0.x86_64.rpm
+
+# bzip2-libs
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/bzip2-libs-1.0.5-7.el6_0.x86_64.rpm
+$rpm -Uhv bzip2-libs-1.0.5-7.el6_0.x86_64.rpm
+
+# bzip2-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/bzip2-devel-1.0.5-7.el6_0.x86_64.rpm
+$rpm -ihv bzip2-devel-1.0.5-7.el6_0.x86_64.rpm
+```
+
+### freetype-devel
+
+``` bash
+# freetype
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/freetype-2.3.11-15.el6_6.1.x86_64.rpm
+$rpm -Uhv freetype-2.3.11-15.el6_6.1.x86_64.rpm
+
+# freetype-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/freetype-devel-2.3.11-15.el6_6.1.x86_64.rpm
+$rpm -ihv freetype-devel-2.3.11-15.el6_6.1.x86_64.rpm
+```
+
+### ghostscript-devel
+
+``` bash
+# ghostscript-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ghostscript-devel-8.70-21.el6.x86_64.rpm
+$rpm -ihv ghostscript-devel-8.70-21.el6.x86_64.rpm
+```
+
+### jasper-devel
+
+``` bash
+# jasper-libs
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/jasper-libs-1.900.1-16.el6_6.3.x86_64.rpm
+$rpm -Uhv jasper-libs-1.900.1-16.el6_6.3.x86_64.rpm
+
+# libjpeg-turbo-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libjpeg-turbo-devel-1.2.1-3.el6_5.x86_64.rpm
+$rpm -ihv libjpeg-turbo-devel-1.2.1-3.el6_5.x86_64.rpm
+
+# jasper-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/jasper-devel-1.900.1-16.el6_6.3.x86_64.rpm
+$rpm -ihv jasper-devel-1.900.1-16.el6_6.3.x86_64.rpm
+```
+
+### lcms-devel
+
+``` bash
+# lcms-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/lcms-devel-1.19-1.el6.x86_64.rpm
+$rpm -ihv lcms-devel-1.19-1.el6.x86_64.rpm
+```
+
+### libICE-devel
+
+``` bash
+# xorg-x11-proto-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/xorg-x11-proto-devel-7.7-9.el6.noarch.rpm
+$rpm -ihv xorg-x11-proto-devel-7.7-9.el6.noarch.rpm
+
+# libICE-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libICE-devel-1.0.6-1.el6.x86_64.rpm
+$rpm -ihv libICE-devel-1.0.6-1.el6.x86_64.rpm
+```
+
+### libSM-devel
+
+``` bash
+# libSM
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libSM-1.2.1-2.el6.x86_64.rpm
+$rpm -Uhv libSM-1.2.1-2.el6.x86_64.rpm
+
+# libSM-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libSM-devel-1.2.1-2.el6.x86_64.rpm
+$rpm -ihv libSM-devel-1.2.1-2.el6.x86_64.rpm
+```
+
+### libX11-devel
+
+``` bash
+# libXau
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXau-1.0.6-4.el6.x86_64.rpm
+$rpm -Uhv libXau-1.0.6-4.el6.x86_64.rpm
+
+# libXau-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXau-devel-1.0.6-4.el6.x86_64.rpm
+$rpm -ihv libXau-devel-1.0.6-4.el6.x86_64.rpm
+
+# libxcb-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libxcb-devel-1.9.1-3.el6.x86_64.rpm
+$rpm -ihv libxcb-devel-1.9.1-3.el6.x86_64.rpm
+
+# libX11-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libX11-devel-1.6.0-6.el6.x86_64.rpm
+$rpm -ihv libX11-devel-1.6.0-6.el6.x86_64.rpm
+```
+
+### libXext-devel
+
+``` bash
+# libXext
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXext-1.3.2-2.1.el6.x86_64.rpm
+$rpm -Uhv libXext-1.3.2-2.1.el6.x86_64.rpm
+
+# libXext-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXext-devel-1.3.2-2.1.el6.x86_64.rpm
+$rpm -ihv libXext-devel-1.3.2-2.1.el6.x86_64.rpm
+```
+
+### libXt-devel
+
+``` bash
+# libXt-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXt-devel-1.1.4-6.1.el6.x86_64.rpm
+$rpm -ihv libXt-devel-1.1.4-6.1.el6.x86_64.rpm
+```
+
+### libtiff-devel
+
+``` bash
+# libtiff
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libtiff-3.9.4-10.el6_5.x86_64.rpm
+$rpm -Uhv libtiff-3.9.4-10.el6_5.x86_64.rpm
+
+# libtiff-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libtiff-devel-3.9.4-10.el6_5.x86_64.rpm
+$rpm -ihv libtiff-devel-3.9.4-10.el6_5.x86_64.rpm
+```
+
+
+
+``` bash
+# ImageMagick-devel
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
+$rpm -ihv ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
+```
+
+
+
 
 # 从RVM安装Ruby 2.2.2:
 
