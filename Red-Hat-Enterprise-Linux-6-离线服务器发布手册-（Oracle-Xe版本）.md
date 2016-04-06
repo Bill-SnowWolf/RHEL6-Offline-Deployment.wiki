@@ -130,7 +130,177 @@ $ rpm -ihv nodejs-0.10.40-1nodesource.el6.x86_64.rpm
 ```
 
 
+## ImageMagick
 
+### GConf2
+
+```bash
+# libIDL
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libIDL-0.8.13-2.1.el6.x86_64.rpm
+$rpm -ihv libIDL-0.8.13-2.1.el6.x86_64.rpm
+
+# ORBit2
+$ wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ORBit2-2.14.17-5.el6.x86_64.rpm
+$rpm -ihv ORBit2-2.14.17-5.el6.x86_64.rpm
+
+# sgml-common
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/sgml-common-0.6.3-33.el6.noarch.rpm
+$rpm -ihv sgml-common-0.6.3-33.el6.noarch.rpm
+
+# GConf2
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/GConf2-2.28.0-6.el6.x86_64.rpm
+$rpm -ihv GConf2-2.28.0-6.el6.x86_64.rpm
+```
+
+
+
+### OpenEXR-libs
+
+```bash
+# ilmbase
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ilmbase-1.0.1-6.1.el6.x86_64.rpm
+$rpm -ihv ilmbase-1.0.1-6.1.el6.x86_64.rpm
+
+# OpenEXR-libs
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/OpenEXR-libs-1.6.1-8.1.el6.x86_64.rpm
+$rpm -ihv OpenEXR-libs-1.6.1-8.1.el6.x86_64.rpm
+```
+
+
+
+### ghostscript
+
+``` bash
+# libfontenc
+$ wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libfontenc-1.0.5-2.el6.x86_64.rpm
+$rpm -ihv libfontenc-1.0.5-2.el6.x86_64.rpm
+
+# libxfont
+$wget ftp://195.220.108.108/linux/centos/6.7/updates/x86_64/Packages/libXfont-1.4.5-5.el6_7.x86_64.rpm
+$rpm -ihv libXfont-1.4.5-5.el6_7.x86_64.rpm
+
+# xorg-x11-font-utils
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/xorg-x11-font-utils-7.2-11.el6.x86_64.rpm
+$rpm -ihv xorg-x11-font-utils-7.2-11.el6.x86_64.rpm
+
+# ghostscript-fonts
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ghostscript-fonts-5.50-23.2.el6.noarch.rpm
+$rpm -ihv ghostscript-fonts-5.50-23.2.el6.noarch.rpm
+##############################################
+
+# libxcb
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libxcb-1.9.1-3.el6.x86_64.rpm
+$rpm -Uhv libxcb-1.9.1-3.el6.x86_64.rpm
+
+# libX11-common
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libX11-common-1.6.0-6.el6.noarch.rpm
+
+# libX11
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libX11-1.6.0-6.el6.x86_64.rpm
+$rpm -Uhv libX11-common-1.6.0-6.el6.noarch.rpm libX11-1.6.0-6.el6.x86_64.rpm
+
+# libXt
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXt-1.1.4-6.1.el6.x86_64.rpm
+$rpm -ihv libXt-1.1.4-6.1.el6.x86_64.rpm
+##################################################
+
+# libjpeg-turbo
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libjpeg-turbo-1.2.1-3.el6_5.x86_64.rpm
+$rpm -Uhv libjpeg-turbo-1.2.1-3.el6_5.x86_64.rpm
+
+# urw-fonts
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/urw-fonts-2.4-10.el6.noarch.rpm
+$rpm -ihv urw-fonts-2.4-10.el6.noarch.rpm
+
+# ghostscript
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ghostscript-8.70-21.el6.x86_64.rpm
+$rpm -ihv ghostscript-8.70-21.el6.x86_64.rpm
+```
+
+
+
+### libwmf
+
+``` bash
+# shared-mime-info
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/shared-mime-info-0.70-6.el6.x86_64.rpm
+$rpm -ihv shared-mime-info-0.70-6.el6.x86_64.rpm
+############
+
+# atk
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/atk-1.30.0-1.el6.x86_64.rpm
+$rpm -Uhv atk-1.30.0-1.el6.x86_64.rpm
+
+# glib2
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/glib2-2.28.8-4.el6.x86_64.rpm
+$rpm -Uhv glib2-2.28.8-4.el6.x86_64.rpm
+
+
+# gtk2
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/gtk2-2.24.23-6.el6.x86_64.rpm
+
+# gdk-pixbuf2
+$wget ftp://195.220.108.108/linux/centos/6.7/updates/x86_64/Packages/gdk-pixbuf2-2.24.1-6.el6_7.x86_64.rpm
+$rpm -Uhv gtk2-2.24.23-6.el6.x86_64.rpm gdk-pixbuf2-2.24.1-6.el6_7.x86_64.rpm
+######################################
+
+# libwmf-lite
+$wget ftp://195.220.108.108/linux/centos/6.7/updates/x86_64/Packages/libwmf-lite-0.2.8.4-25.el6_7.x86_64.rpm
+$rpm -ihv libwmf-lite-0.2.8.4-25.el6_7.x86_64.rpm
+
+# libwmf
+$wget ftp://195.220.108.108/linux/centos/6.7/updates/x86_64/Packages/libwmf-0.2.8.4-25.el6_7.x86_64.rpm
+$rpm -ihv libwmf-0.2.8.4-25.el6_7.x86_64.rpm
+```
+
+
+
+### librsvg2
+
+``` bash
+# libgsf
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libgsf-1.14.15-5.el6.x86_64.rpm
+$rpm -ihv libgsf-1.14.15-5.el6.x86_64.rpm
+
+# libcroco
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libcroco-0.6.2-5.el6.x86_64.rpm
+$rpm -ihv libcroco-0.6.2-5.el6.x86_64.rpm
+
+# librsvg2
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/librsvg2-2.26.0-14.el6.x86_64.rpm
+$rpm -ihv librsvg2-2.26.0-14.el6.x86_64.rpm
+```
+
+
+
+### libtool-ltdl
+
+``` bash
+# libtool-ltdl
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libtool-ltdl-2.2.6-15.5.el6.x86_64.rpm
+$rpm -ihv libtool-ltdl-2.2.6-15.5.el6.x86_64.rpm
+```
+
+### lcms-libs
+
+``` bash
+# lcms-libs
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/lcms-libs-1.19-1.el6.x86_64.rpm
+$rpm -ihv lcms-libs-1.19-1.el6.x86_64.rpm
+
+# lcms
+$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/lcms-1.19-1.el6.x86_64.rpm
+$rpm -ihv lcms-1.19-1.el6.x86_64.rpm
+```
+
+
+
+``` bash
+# ImageMagick
+$ wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ImageMagick-6.7.2.7-2.el6.x86_64.rpm
+```
+
+---------------------
 
 # 从RVM安装Ruby 2.2.2:
 
