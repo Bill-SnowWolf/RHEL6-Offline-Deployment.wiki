@@ -1,0 +1,1 @@
+- 4月6日更新：加入ImageMagick和ImageMagick-devel安装，为了RMagick gem.
