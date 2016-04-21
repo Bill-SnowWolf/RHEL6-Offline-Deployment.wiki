@@ -940,6 +940,9 @@ $ cd /var/www/huanyu
 $ RAILS_ENV=production bundle exec rake db:schema:load
 $ RAILS_ENV=production bundle exec rake db:seed
 
+# 初始化数据库
+# 查看：https://github.com/Bill-SnowWolf/RHEL6-Offline-Deployment/wiki/%E7%B3%BB%E7%BB%9F%E5%88%9D%E5%A7%8B%E5%8C%96
+
 # 预编译资源
 $ RAILS_ENV=production bundle exec rake assets:precompile
 
