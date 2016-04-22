@@ -932,10 +932,15 @@ $ service ip6tables start
 
 # 启动程序
 
+##  数据库初始化
 ``` bash
 # 进入程序根目录
 $ cd /var/www/huanyu
+```
 
+[数据库初始化步骤](https://github.com/Bill-SnowWolf/RHEL6-Offline-Deployment/wiki/%E6%95%B0%E6%8D%AE%E5%BA%93%E5%88%9D%E5%A7%8B%E5%8C%96)
+
+```
 # 配置数据库
 $ RAILS_ENV=production bundle exec rake db:schema:load
 $ RAILS_ENV=production bundle exec rake db:seed
