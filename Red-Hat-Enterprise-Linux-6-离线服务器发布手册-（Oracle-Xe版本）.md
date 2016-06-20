@@ -390,6 +390,7 @@ $ rvm use 2.2.2 --default
 ```bash
 # libIDL
 $wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libIDL-0.8.13-2.1.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/libIDL-0.8.13-2.1.el6.x86_64.rpm
 $rpm -ihv libIDL-0.8.13-2.1.el6.x86_64.rpm
 
 # ORBit2
