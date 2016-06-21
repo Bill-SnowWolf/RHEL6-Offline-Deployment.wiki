@@ -563,7 +563,8 @@ $rpm -ihv lcms-1.19-1.el6.x86_64.rpm
 
 ``` bash
 # ImageMagick
-$ wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ImageMagick-6.7.2.7-2.el6.x86_64.rpm
+$ wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/ImageMagick-6.7.2.7-2.el6.x86_64.rpm
+$ wget ftp://195.220.108.108/linux/centos/6.8/updates/x86_64/Packages/ImageMagick-6.7.2.7-5.el6_8.x86_64.rpm
 ```
 
 
@@ -591,11 +592,11 @@ $rpm -ihv bzip2-devel-1.0.5-7.el6_0.x86_64.rpm
 
 ``` bash
 # freetype
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/freetype-2.3.11-15.el6_6.1.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/freetype-2.3.11-17.el6.x86_64.rpm
 $rpm -Uhv freetype-2.3.11-15.el6_6.1.x86_64.rpm
 
 # freetype-devel
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/freetype-devel-2.3.11-15.el6_6.1.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/freetype-devel-2.3.11-17.el6.x86_64.rpm
 $rpm -ihv freetype-devel-2.3.11-15.el6_6.1.x86_64.rpm
 ```
 
@@ -635,7 +636,7 @@ $rpm -ihv lcms-devel-1.19-1.el6.x86_64.rpm
 
 ``` bash
 # xorg-x11-proto-devel
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/xorg-x11-proto-devel-7.7-9.el6.noarch.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/xorg-x11-proto-devel-7.7-13.el6.noarch.rpm
 $rpm -ihv xorg-x11-proto-devel-7.7-9.el6.noarch.rpm
 
 # libICE-devel
@@ -667,11 +668,11 @@ $wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXau-devel-1.0
 $rpm -ihv libXau-devel-1.0.6-4.el6.x86_64.rpm
 
 # libxcb-devel
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libxcb-devel-1.9.1-3.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/libxcb-devel-1.11-2.el6.x86_64.rpm
 $rpm -ihv libxcb-devel-1.9.1-3.el6.x86_64.rpm
 
 # libX11-devel
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libX11-devel-1.6.0-6.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/libX11-devel-1.6.3-2.el6.x86_64.rpm
 $rpm -ihv libX11-devel-1.6.0-6.el6.x86_64.rpm
 ```
 
@@ -679,7 +680,7 @@ $rpm -ihv libX11-devel-1.6.0-6.el6.x86_64.rpm
 
 ``` bash
 # libXext
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXext-1.3.2-2.1.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/libXext-1.3.3-1.el6.x86_64.rpm
 $rpm -Uhv libXext-1.3.2-2.1.el6.x86_64.rpm
 
 # libXext-devel
@@ -691,7 +692,7 @@ $rpm -ihv libXext-devel-1.3.2-2.1.el6.x86_64.rpm
 
 ``` bash
 # libXt-devel
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/libXt-devel-1.1.4-6.1.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/libXt-devel-1.1.4-6.1.el6.x86_64.rpm
 $rpm -ihv libXt-devel-1.1.4-6.1.el6.x86_64.rpm
 ```
 
@@ -711,7 +712,8 @@ $rpm -ihv libtiff-devel-3.9.4-10.el6_5.x86_64.rpm
 
 ``` bash
 # ImageMagick-devel
-$wget ftp://195.220.108.108/linux/centos/6.7/os/x86_64/Packages/ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/os/x86_64/Packages/ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
+$wget ftp://195.220.108.108/linux/centos/6.8/updates/x86_64/Packages/ImageMagick-devel-6.7.2.7-5.el6_8.x86_64.rpm
 $rpm -ihv ImageMagick-devel-6.7.2.7-2.el6.x86_64.rpm
 ```
 
